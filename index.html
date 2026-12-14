@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MECH BRAWL — Arena Configurator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@300;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage"></canvas>
+      <div class="vignette"></div>
+      <div class="scanlines"></div>
+
+      <!-- ================= CONFIGURATOR ================= -->
+      <section id="screen-config" class="screen is-active">
+        <header class="cfg-top">
+          <div class="brand">
+            <span class="brand-mark">◤</span>
+            <div class="brand-text">
+              <h1>MECH BRAWL</h1>
+              <p>ARENA CONFIGURATOR // REALTIME LINK</p>
+            </div>
+          </div>
+          <div class="top-right">
+            <div class="live"><i></i> LIVE SYNC</div>
+            <button id="btn-sound" class="icon-btn" title="Toggle sound">♪</button>
+          </div>
+        </header>
+
+        <nav class="cfg-left" id="cats" aria-label="Loadout categories"></nav>
+
+        <aside class="cfg-right">
+          <div class="panel stats-panel">
+            <h2>SPEC READOUT</h2>
+            <div id="stat-bars" class="stat-bars"></div>
+            <div class="stat-foot">
+              <span id="stat-armor">ARMOR 0</span>
+              <span id="stat-tag">BALANCED</span>
+            </div>
+          </div>
+          <div class="panel mod-panel">
+            <h2>MODIFIERS <small id="mod-count">0/2</small></h2>
+            <div id="mods" class="chips"></div>
+          </div>
+          <button id="btn-deploy" class="deploy">
+            <span>DEPLOY</span>
+            <em id="deploy-sub">ENTER THE RING</em>
+          </button>
+        </aside>
+
+        <div class="orbit-hint">DRAG · ORBIT &nbsp;|&nbsp; SCROLL · ZOOM &nbsp;|&nbsp; CLICK PARTS TO TEST</div>
+
+        <footer class="cfg-bottom">
+          <div class="cards-head">
+            <h2 id="cat-title">FRAME</h2>
+            <p id="cat-desc"></p>
+          </div>
+          <div class="cards" id="cards"></div>
+        </footer>
+      </section>
+
+      <!-- ================= FIGHT ================= -->
+      <section id="screen-fight" class="screen">
+        <div class="fight-hud">
+          <div class="hud-top">
+            <div class="fstat p1">
+              <div class="fname"><b>YOU</b><span id="p-name">VECTOR CLASS</span></div>
+              <div class="bar hp"><u id="p-hp-ghost"></u><i id="p-hp"></i></div>
+              <div class="bar gd"><i id="p-gd"></i></div>
+              <div class="pips">
+                <em id="p-ability">Q READY</em>
+                <em id="p-ult">E READY</em>
+              </div>
+            </div>
+            <div class="hud-mid">
+              <div id="timer">90</div>
+              <div class="round-label">ROUND 1</div>
+            </div>
+            <div class="fstat p2">
+              <div class="fname"><span id="o-name">SCRAPJAW</span><b>RIVAL</b></div>
+              <div class="bar hp"><u id="o-hp-ghost"></u><i id="o-hp"></i></div>
+              <div class="bar gd"><i id="o-gd"></i></div>
+              <div class="pips"><em id="o-class">BULWARK</em></div>
+            </div>
+          </div>
+
+          <div class="combo" id="combo"></div>
+          <div class="announce" id="announce"></div>
+          <div class="env-badge" id="env-badge"></div>
+          <div class="damage-layer" id="damage-layer"></div>
+
+          <div class="ability-tray">
+            <div class="ab" id="ab-q"><span>Q</span><b>SHOULDER</b><i></i></div>
+            <div class="ab" id="ab-e"><span>E</span><b>BACK</b><i></i></div>
+            <div class="ab" id="ab-space"><span>SPACE</span><b>DASH</b><i></i></div>
+          </div>
+
+          <div class="controls">
+            <span><b>WASD</b> MOVE</span>
+            <span><b>LMB</b> LEFT ARM</span>
+            <span><b>RMB</b> RIGHT ARM</span>
+            <span><b>SHIFT</b> GUARD</span>
+          </div>
+
+          <button id="btn-quit" class="quit">◀ HANGAR</button>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <div id="result" class="result hidden">
+        <div class="result-card">
+          <p class="result-kicker" id="result-kicker">MATCH COMPLETE</p>
+          <h2 id="result-title">VICTORY</h2>
+          <p id="result-line">You broke the rival chassis.</p>
+          <div class="result-stats" id="result-stats"></div>
+          <div class="result-actions">
+            <button id="btn-rematch" class="btn primary">REMATCH</button>
+            <button id="btn-rebuild" class="btn">REBUILD MECHA</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="loading" class="loading">
+        <h2>MECH BRAWL</h2>
+        <p>WARMING UP SERVOS…</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
